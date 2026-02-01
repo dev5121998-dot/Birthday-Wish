@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Happy Birthday Bushra ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#000;color:#fff;overflow-y:auto}
+
+/* PAGE */
+.page{
+  min-height:100vh;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  position:relative;
+}
+
+/* TEXT */
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:2.6rem;
+  margin-bottom:15px;
+}
+p{font-size:1.05rem;line-height:1.6;max-width:900px}
+
+/* LOCK */
+#lock{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+#lock input{
+  padding:14px;
+  width:240px;
+  border-radius:30px;
+  border:none;
+  text-align:center;
+}
+#lock button{
+  margin-top:15px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff4da6;
+  color:#fff;
+}
+
+/* BACKGROUNDS */
+#page1{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.85)),url('birthday-bg.jpg') center/cover}
+#page2{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.85)),url('page2-bg.jpg') center/cover}
+#page3,#page4,#page5{
+  background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.9)),url('couple-bg.jpg') center/cover
+}
+
+/* BUTTON */
+.nav-btn{
+  margin-top:30px;
+  padding:14px 32px;
+  border:none;
+  border-radius:35px;
+  background:#ff4da6;
+  color:#fff;
+  font-size:1.05rem;
+}
+
+/* CAKE */
+.cake img{width:200px;margin:20px 0}
+.cake button{
+  margin:8px;
+  padding:12px 20px;
+  border:none;
+  border-radius:25px;
+  background:#ff4da6;
+  color:#fff;
+}
+
+/* LETTER */
+#letter{
+  white-space:pre-line;
+  max-width:900px;
+}
+
+/* GALLERY */
+.gallery{
+  display:flex;
+  gap:15px;
+  overflow-x:auto;
+  padding:20px;
+}
+.gallery img,.gallery video{
+  width:220px;
+  border-radius:15px;
+}
+
+/* HEARTS */
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:float 6s linear forwards;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1}
+  to{transform:translateY(-10vh);opacity:0}
+}
+
+/* FIREWORK */
+.firework{
+  position:absolute;
+  width:6px;height:6px;
+  border-radius:50%;
+  background:#fff;
+  animation:boom 1s ease-out forwards;
+}
+@keyframes boom{
+  to{transform:scale(18);opacity:0}
+}
+
+.signature{
+  margin-top:25px;
+  font-family:'Great Vibes',cursive;
+  font-size:1.6rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="lock">
+  <h1>For Bushra ❤️</h1>
+  <input id="pass" placeholder="Enter Password">
+  <button onclick="unlock()">Unlock</button>
+</div>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<!-- PAGE 1 -->
+<section class="page" id="page1">
+  <h1>Happy Birthday Bushra 🎂</h1>
+  <p>You are the smile my heart waits for every day 💖</p>
+  <button class="nav-btn" onclick="goToPage('page2')">Next ➡️</button>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+  <h1>Let’s Celebrate 🎂</h1>
+  <div class="cake">
+    <img id="cakeImg" src="cake.png">
+    <button onclick="lightCandle()">Light Candles 🕯️</button>
+    <button onclick="blowCandle()">Blow Candles 💨</button>
+  </div>
+  <button class="nav-btn" onclick="goToPage('page3')">Next ➡️</button>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+  <h1>My Love Letter 💌</h1>
+  <div id="letter"></div>
+  <button class="nav-btn" onclick="goToPage('page4')">Next ➡️</button>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="page4">
+  <h1>Our Memories 📸</h1>
+  <div class="gallery">
+    <img src="pic1.jpg">
+    <img src="pic2.jpg">
+    <video src="video1.mp4" controls></video>
+    <img src="pic3.jpg">
+  </div>
+  <button class="nav-btn" onclick="goToPage('page5')">Next ➡️</button>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="page5" onclick="fireworks(event)">
+  <h1>Happy Birthday My Love 🎆</h1>
+  <p>May your life be as beautiful as your soul ✨</p>
+  <div class="signature">Forever yours, Dev 💞</div>
+</section>
+
+<script>
+/* PASSWORD */
+const PASSWORD="BushraMyLove";
+const music=document.getElementById("music");
+
+function unlock(){
+  if(pass.value===PASSWORD){
+    lock.style.display="none";
+    music.volume=0;music.play();
+    let v=0;
+    let fade=setInterval(()=>{
+      v+=0.02;music.volume=v;
+      if(v>=0.7)clearInterval(fade);
+    },200);
+    hearts();typeLetter();
+  }else alert("Wrong password 💔");
+}
+
+/* PAGE NAV */
+function goToPage(id){
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+  currentPageIndex = pages.indexOf(id);
+}
+
+/* CAKE */
+function lightCandle(){cakeImg.src="cake-lit.png"}
+function blowCandle(){cakeImg.src="cake-blown.png"}
+
+/* LETTER */
+const text=`My dearest Bushra,
+
+We have seen ups and downs,
+smiles and tears,
+but every moment with you
+has made my life beautiful.
+
+You are my peace,
+my happiness,
+my forever.
+
+Happy Birthday my love ❤️`;
+
+let i=0;
+function typeLetter(){
+  let t=setInterval(()=>{
+    if(i<text.length){
+      letter.innerHTML+=text.charAt(i);i++;
+    }else clearInterval(t);
+  },40);
+}
+
+/* HEARTS */
+function hearts(){
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"%";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },600);
+}
+
+/* FIREWORK */
+function fireworks(e){
+  for(let i=0;i<10;i++){
+    let f=document.createElement("div");
+    f.className="firework";
+    f.style.left=e.clientX+"px";
+    f.style.top=e.clientY+"px";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  }
+}
+
+/* SWIPE SYSTEM */
+let startX=0,endX=0;
+const pages=["page1","page2","page3","page4","page5"];
+let currentPageIndex=0;
+
+document.addEventListener("touchstart",e=>{
+  startX=e.touches[0].clientX;
+});
+document.addEventListener("touchend",e=>{
+  endX=e.changedTouches[0].clientX;
+  let diff=startX-endX;
+  if(Math.abs(diff)>50){
+    if(diff>0 && currentPageIndex<pages.length-1){
+      currentPageIndex++;
+    }else if(diff<0 && currentPageIndex>0){
+      currentPageIndex--;
+    }
+    goToPage(pages[currentPageIndex]);
+  }
+});
+</script>
+
+</body>
+</html>
